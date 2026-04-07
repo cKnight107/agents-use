@@ -1,0 +1,23 @@
+{
+  "name": "agents-use",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.17.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "prisma": "^6.7.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  },
+  "scripts": {
+    "dev": "node ./scripts/workspace-task-runner.mjs dev",
+    "build": "node ./scripts/workspace-task-runner.mjs build",
+    "typecheck": "node ./scripts/workspace-task-runner.mjs typecheck",
+    "lint": "node ./scripts/workspace-task-runner.mjs lint",
+    "test": "node ./scripts/workspace-task-runner.mjs test"
+  }
+}

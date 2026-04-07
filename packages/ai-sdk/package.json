@@ -1,0 +1,18 @@
+{
+  "name": "@agents-use/ai-sdk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@agents-use/shared": "workspace:*"
+  },
+  "scripts": {
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "lint": "node ../../scripts/announce-workspace-task.mjs packages/ai-sdk lint \"lint rules will be wired in the quality baseline task\"",
+    "test": "node --import tsx --test src/**/*.test.ts"
+  }
+}

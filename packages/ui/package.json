@@ -1,0 +1,16 @@
+{
+  "name": "@agents-use/ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node ../../scripts/announce-workspace-task.mjs packages/ui build \"ui package build placeholders are ready for later frontend tasks\"",
+    "typecheck": "node ../../scripts/announce-workspace-task.mjs packages/ui typecheck \"typescript baseline reserved for shared ui modules\"",
+    "lint": "node ../../scripts/announce-workspace-task.mjs packages/ui lint \"lint rules will be wired in the quality baseline task\"",
+    "test": "node ../../scripts/announce-workspace-task.mjs packages/ui test \"ui tests will be added in later tasks\""
+  }
+}
+

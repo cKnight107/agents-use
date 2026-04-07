@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "baseUrl": ".",
+    "paths": {
+      "@agents-use/shared": [
+        "packages/shared/src/index.ts"
+      ],
+      "@agents-use/ui": [
+        "packages/ui/src/index.ts"
+      ],
+      "@agents-use/ai-sdk": [
+        "packages/ai-sdk/src/index.ts"
+      ],
+      "@agents-use/database": [
+        "packages/database/src/index.ts"
+      ]
+    }
+  }
+}

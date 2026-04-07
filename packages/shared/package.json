@@ -1,0 +1,18 @@
+{
+  "name": "@agents-use/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.24.4"
+  },
+  "scripts": {
+    "build": "node ../../scripts/announce-workspace-task.mjs packages/shared build \"shared contract build placeholders are ready for P0-03\"",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "lint": "node ../../scripts/announce-workspace-task.mjs packages/shared lint \"lint rules will be wired in the quality baseline task\"",
+    "test": "node --import tsx --test src/**/*.test.ts"
+  }
+}

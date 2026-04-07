@@ -1,0 +1,23 @@
+{
+  "name": "@agents-use/database",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "prisma validate && node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "typecheck": "prisma validate && node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "lint": "node ../../scripts/announce-workspace-task.mjs packages/database lint \"lint rules will be wired in the quality baseline task\"",
+    "test": "prisma validate && node --import tsx --test src/**/*.test.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:migrate:status": "prisma migrate status",
+    "prisma:validate": "prisma validate"
+  },
+  "dependencies": {
+    "@agents-use/shared": "workspace:*",
+    "@prisma/client": "^6.19.2"
+  }
+}

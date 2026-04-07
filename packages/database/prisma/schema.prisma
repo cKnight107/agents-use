@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AgentEntryStatus {
+  draft
+  active
+  inactive
+}
+
+enum AgentTargetType {
+  agent
+  workflow
+}
+
+enum RunStatus {
+  pending
+  running
+  waiting_input
+  completed
+  failed
+  cancelled
+}
+
+enum ArtifactKind {
+  markdown
+  steps
+  table
+  code
+  form
+  file_list   @map("file-list")
+  task_result @map("task-result")
+}
+
+model AgentEntry {
+  id             String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  key            String          @unique @db.VarChar(120)
+  name           String          @db.VarChar(200)
+  description    String          @db.Text
+  category       String          @db.VarChar(120)
+  status         AgentEntryStatus
+  targetType     AgentTargetType @map("target_type")
+  targetId       String          @map("target_id") @db.VarChar(191)
+  inputSchema    Json            @map("input_schema") @default("{}")
+  artifactSchema Json            @map("artifact_schema") @default("{}")
+  detailConfig   Json            @map("detail_config") @default("{\"mode\":\"form\"}")
+  sortOrder      Int             @map("sort_order") @default(0)
+  createdAt      DateTime        @map("created_at") @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime        @map("updated_at") @updatedAt @db.Timestamptz(6)
+  runs           Run[]
+
+  @@index([status, sortOrder, id], map: "agent_entries_status_sort_order_id_idx")
+  @@map("agent_entries")
+}
+
+model Run {
+  id             String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  agentEntryId   String      @map("agent_entry_id") @db.Uuid
+  userId         String      @map("user_id") @db.VarChar(191)
+  status         RunStatus
+  summary        String?     @db.Text
+  resultText     String?     @map("result_text") @db.Text
+  mastraThreadId String?     @map("mastra_thread_id") @db.VarChar(191)
+  mastraRunId    String?     @map("mastra_run_id") @db.VarChar(191)
+  usage          Json?
+  cost           Json?
+  startedAt      DateTime    @map("started_at") @default(now()) @db.Timestamptz(6)
+  completedAt    DateTime?   @map("completed_at") @db.Timestamptz(6)
+  errorCode      String?     @map("error_code") @db.VarChar(120)
+  createdAt      DateTime    @map("created_at") @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime    @map("updated_at") @updatedAt @db.Timestamptz(6)
+  agentEntry     AgentEntry  @relation(fields: [agentEntryId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  artifacts      Artifact[]
+
+  @@index([agentEntryId, startedAt(sort: Desc)], map: "runs_agent_entry_id_started_at_idx")
+  @@index([userId, startedAt(sort: Desc)], map: "runs_user_id_started_at_idx")
+  @@index([status, startedAt(sort: Desc)], map: "runs_status_started_at_idx")
+  @@map("runs")
+}
+
+model Artifact {
+  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  runId     String       @map("run_id") @db.Uuid
+  kind      ArtifactKind
+  title     String       @db.VarChar(200)
+  payload   Json
+  order     Int          @map("order")
+  createdAt DateTime     @map("created_at") @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime     @map("updated_at") @updatedAt @db.Timestamptz(6)
+  run       Run          @relation(fields: [runId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([runId, order], map: "artifacts_run_id_order_idx")
+  @@map("artifacts")
+}

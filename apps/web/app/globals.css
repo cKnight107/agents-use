@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f5f1e8;
+  --sand: #e9e1d2;
+  --surface: #fffdf9;
+  --surface-strong: #ffffff;
+  --surface-dark: #102128;
+  --surface-dark-soft: #173139;
+  --text: #122028;
+  --text-muted: #5f6c74;
+  --text-inverse: #ecf5f5;
+  --line: rgba(18, 32, 40, 0.12);
+  --line-inverse: rgba(255, 255, 255, 0.12);
+  --teal: #0f8f87;
+  --teal-soft: rgba(15, 143, 135, 0.12);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --rose: #d35d6e;
+  --rose-soft: rgba(211, 93, 110, 0.12);
+  --shadow: 0 24px 72px rgba(24, 33, 38, 0.14);
+  --card-shadow: 0 16px 40px rgba(27, 35, 40, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(15, 143, 135, 0.14), transparent 28%),
+    linear-gradient(180deg, #fbf8f0 0%, var(--cream) 100%);
+  color: var(--text);
+  font-family:
+    "Sora",
+    "Noto Sans SC",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page-shell {
+  background:
+    radial-gradient(circle at top left, rgba(211, 93, 110, 0.18), transparent 24%),
+    radial-gradient(circle at top right, rgba(15, 143, 135, 0.16), transparent 26%),
+    linear-gradient(180deg, #f8f2e9, #f2ecde);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+}
+
+.card-panel {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.dark-panel {
+  background: linear-gradient(180deg, rgba(18, 33, 40, 0.98), rgba(16, 33, 40, 0.98));
+  border: 1px solid var(--line-inverse);
+  box-shadow: 0 26px 54px rgba(12, 23, 30, 0.4);
+  color: var(--text-inverse);
+}
+
+.dark-panel .muted-copy {
+  color: rgba(236, 245, 245, 0.72);
+}
+
+.workspace-stage {
+  background: linear-gradient(180deg, #f8f5ee 0 32%, var(--surface-dark) 32% 100%);
+}
+
+.artifact-preview {
+  min-height: 110px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent),
+    repeating-linear-gradient(180deg, #35515b, #35515b 12px, #213840 12px, #213840 24px);
+}
+
+.artifact-preview-light {
+  min-height: 110px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(15, 143, 135, 0.12), transparent),
+    repeating-linear-gradient(180deg, #d8ebe9, #d8ebe9 12px, #eef7f6 12px, #eef7f6 24px);
+}
+
+.soft-dashed {
+  border: 1px dashed rgba(18, 32, 40, 0.16);
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid rgba(18, 32, 40, 0.1);
+  padding: 0.75rem 0.625rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.mono {
+  font-family:
+    "IBM Plex Mono",
+    "SFMono-Regular",
+    "SF Mono",
+    Consolas,
+    monospace;
+}
+
+.chat-markdown > :first-child {
+  margin-top: 0;
+}
+
+.chat-markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.chat-markdown p,
+.chat-markdown ul,
+.chat-markdown ol,
+.chat-markdown pre,
+.chat-markdown blockquote,
+.chat-markdown table {
+  margin: 0.75rem 0;
+}
+
+.chat-markdown ul,
+.chat-markdown ol {
+  padding-left: 1.4rem;
+}
+
+.chat-markdown li + li {
+  margin-top: 0.25rem;
+}
+
+.chat-markdown a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.chat-markdown code {
+  border: 1px solid rgba(18, 32, 40, 0.08);
+  border-radius: 0.5rem;
+  background: rgba(15, 23, 42, 0.06);
+  padding: 0.1rem 0.35rem;
+  font-family:
+    "IBM Plex Mono",
+    "SFMono-Regular",
+    "SF Mono",
+    Consolas,
+    monospace;
+  font-size: 0.92em;
+}
+
+.chat-markdown pre {
+  overflow-x: auto;
+  border: 1px solid rgba(18, 32, 40, 0.08);
+  border-radius: 1rem;
+  background: #f8fafc;
+  padding: 0.9rem 1rem;
+}
+
+.chat-markdown pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.chat-markdown blockquote {
+  border-left: 3px solid rgba(37, 99, 235, 0.24);
+  padding-left: 0.9rem;
+  color: var(--text-muted);
+}
+
+.chat-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border: 1px solid rgba(18, 32, 40, 0.08);
+  border-radius: 0.9rem;
+}
+
+.chat-markdown th,
+.chat-markdown td {
+  border-bottom: 1px solid rgba(18, 32, 40, 0.08);
+  padding: 0.65rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chat-markdown th {
+  background: rgba(15, 23, 42, 0.04);
+  font-weight: 700;
+}
+
+.chat-shell-enter {
+  animation: chat-shell-enter 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-fade-up {
+  animation: chat-fade-up 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-message-enter {
+  animation: chat-message-enter 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chat-float-soft {
+  animation: chat-float-soft 4.6s ease-in-out infinite;
+}
+
+.chat-composer-surface {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.chat-composer-surface:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.18);
+  box-shadow: 0 24px 48px rgba(37, 99, 235, 0.12);
+}
+
+@keyframes chat-shell-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chat-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chat-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chat-float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

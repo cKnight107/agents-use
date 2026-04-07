@@ -1,0 +1,24 @@
+{
+  "name": "@agents-use/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@agents-use/ai-sdk": "workspace:*",
+    "@agents-use/database": "workspace:*",
+    "@agents-use/shared": "workspace:*",
+    "@fastify/swagger": "^9.7.0",
+    "@fastify/swagger-ui": "^5.2.5",
+    "fastify": "^5.8.4"
+  },
+  "scripts": {
+    "dev": "node ../../node_modules/tsx/dist/cli.mjs watch src/server.ts",
+    "build": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "lint": "node ../../scripts/announce-workspace-task.mjs apps/api lint \"lint rules will be wired in the quality baseline task\"",
+    "test": "pnpm exec vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.2"
+  }
+}

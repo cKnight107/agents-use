@@ -1,0 +1,35 @@
+{
+  "name": "@agents-use/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "node ../../node_modules/typescript/bin/tsc -p tsconfig.json",
+    "lint": "node ../../scripts/announce-workspace-task.mjs apps/web lint \"lint rules will be wired in the quality baseline task\"",
+    "test": "node --import tsx --test src/**/*.test.ts"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "postcss": "^8.5.8",
+    "tailwindcss": "^4.2.2"
+  },
+  "dependencies": {
+    "@agents-use/ai-sdk": "workspace:*",
+    "@agents-use/shared": "workspace:*",
+    "@ai-sdk/react": "^3.0.144",
+    "@assistant-ui/react": "^0.12.21",
+    "@assistant-ui/react-ai-sdk": "^1.3.16",
+    "ai": "^6.0.142",
+    "lucide-react": "^1.7.0",
+    "next": "^16.2.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  }
+}
